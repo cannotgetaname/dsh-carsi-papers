@@ -1,6 +1,6 @@
 {
   "name": "dsh-carsi-papers",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "type": "module",
   "description": "Drive your own browser through the campus CARSI sign-in to search subscribed literature databases and download their full texts.",
   "keywords": [
@@ -66,7 +66,8 @@
     "capture": "node test/capture.mjs"
   },
   "engines": {
-    "node": ">=22"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.3.0-rc.4"
   },
   "license": "MIT",
   "repository": {

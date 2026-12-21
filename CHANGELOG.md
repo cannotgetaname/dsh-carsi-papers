@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.3
+
+- Declares `engines.dsh: ^0.3.0-rc.4` and mirrors DSH's `engines.node` (`^24.22.3 || >=26.13.1`),
+  matching the current desktop and npm DSH release (0.3.0-rc.4). 0.8.2 already loaded and registered all
+  15 tools there; the manifest now states the supported range explicitly.
+- Locale metadata (`locale/en.json`, `locale/zh.json`) updated to cover CNKI / Wanfang, the Crossref
+  reference audit, and the campus-network check.
+- 242 offline checks still pass; no tool behaviour changes.
+
 ## 0.8.2
 
 - Docs and discoverability only, no behaviour change. The Chinese README listed three databases and

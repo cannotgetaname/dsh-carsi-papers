@@ -1,4 +1,5 @@
 /** Unit tests: no browser, no network. */
+import { existsSync, readFileSync } from 'node:fs'
 import { inspectPdf, countPages } from '../lib/papers.js'
 import { buildFileName, familyName, sanitizeName } from '../lib/naming.js'
 import { ADAPTERS, resolveAdapter } from '../lib/papers.js'
@@ -216,5 +217,22 @@ export default async function run(t) {
     for (const [property, spec] of Object.entries(schema?.properties ?? {})) {
       t.ok(`${name}.${property} has no property-level required flag`, typeof spec.required !== 'boolean')
     }
+  }
+
+  // Manifest checks for the current DSH host: a bundle patch, and a declared
+  // engines.dsh range. Without engines.dsh the plugin would load on any DSH
+  // release, including ones the tool-registry API has moved past.
+  t.section('DSH manifest')
+  const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  t.ok('declares engines.dsh', typeof manifest.engines?.dsh === 'string' && manifest.engines.dsh.length > 0)
+  t.ok('engines.node is a concrete Node range', /^\^?\d/.test(manifest.engines?.node ?? '') || /^>=?\d/.test(manifest.engines?.node ?? ''))
+  t.ok('declares a bundle patch', typeof manifest.dsh?.bundle?.patch === 'string')
+  t.ok('bundle patch file exists', existsSync(new URL(`../${manifest.dsh.bundle.patch}`, import.meta.url)))
+  t.ok('exports the host entry', manifest.exports?.['.'] === './index.js')
+  t.ok('publishes locale and icon', manifest.exports?.['./locale/*.json'] && manifest.exports?.['./icon'])
+  for (const locale of ['en', 'zh']) {
+    const meta = JSON.parse(readFileSync(new URL(`../locale/${locale}.json`, import.meta.url), 'utf8'))
+    t.ok(`${locale} locale has a meta title`, typeof meta.meta?.title === 'string' && meta.meta.title.length > 0)
+    t.ok(`${locale} locale names the databases`, /CNKI|知网/.test(meta.meta?.description ?? ''))
   }
 }

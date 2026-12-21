@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "CARSI literature browser",
-    "description": "Drives a dedicated Chrome profile through the campus CARSI sign-in to search subscribed databases (IEEE Xplore, Springer, ScienceDirect) and fetch verified full texts, keeping the institutional session.",
+    "description": "Drives a dedicated Chrome profile through the campus CARSI or IP sign-in to search subscribed databases (IEEE Xplore, Springer, ScienceDirect, CNKI, Wanfang), fetch verified full texts, audit reference lists against Crossref, and check that the machine is still on the campus network. No credentials are stored.",
     "detail": "docs/DETAIL.md"
   }
 }
