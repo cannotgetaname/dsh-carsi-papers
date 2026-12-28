@@ -50,5 +50,5 @@ dsh plugin --profile <profile> add dsh-carsi-papers
 
 ## 兼容性
 
-需要 DeepSeek Harness `0.3.0-rc.4` 或更新版本（`engines.dsh` 为 `^0.3.0-rc.4`）；插件只使用宿主
+需要 DeepSeek Harness `0.4.0-rc.1` 或更新版本（`engines.dsh` 为 `^0.4.0-rc.1`）；插件只使用宿主
 的 `ctx.tools.register` 与 `ctx.effect`。

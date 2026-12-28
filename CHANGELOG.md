@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.4
+
+- Adapts the manifest to DSH `0.4.0-rc.1`: `engines.dsh` is now `^0.4.0-rc.1`. The running 0.4.0 host
+  kept the exact `ToolDefinition` contract this plugin uses (`output.schema` + `output.render`,
+  `execute(args, exec)`, `exec.agent`), and the 0.4.0 upgrade guides touch no surface the plugin
+  reaches; 0.8.3 was otherwise blocked only by its stale `^0.3.0-rc.4` declaration.
+- Docs and detail pages state the new requirement. 252 offline checks pass.
+
 ## 0.8.3
 
 - Declares `engines.dsh: ^0.3.0-rc.4` and mirrors DSH's `engines.node` (`^24.22.3 || >=26.13.1`),
