@@ -47,5 +47,5 @@ the campus institutional session instead of collecting open-access copies.
 
 ## Compatibility
 
-Requires DeepSeek Harness `0.4.0-rc.1` or newer (`engines.dsh` is `^0.4.0-rc.1`). The plugin uses
+Requires DeepSeek Harness `0.4.1-alpha.2` or newer (`engines.dsh` is `^0.4.1-alpha.2`). The plugin uses
 only the host's `ctx.tools.register` and `ctx.effect`.

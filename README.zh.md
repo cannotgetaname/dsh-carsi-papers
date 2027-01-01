@@ -76,7 +76,7 @@ dsh plugin --profile <profile> add dsh-carsi-papers
 
 或在 **插件 → 添加插件** 里填写 `dsh-carsi-papers`。插件自带浏览器驱动（纯 CDP），无第三方运行时依赖。
 
-需要 DeepSeek Harness `0.4.0-rc.1` 或更新版本（`engines.dsh` 为 `^0.4.0-rc.1`）；插件只使用宿主
+需要 DeepSeek Harness `0.4.1-alpha.2` 或更新版本（`engines.dsh` 为 `^0.4.1-alpha.2`）；插件只使用宿主
 当前的 `ctx.tools.register` 与 `ctx.effect`，在现有工具注册表 API 下兼容。
 
 ## 授权与合规

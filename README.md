@@ -155,7 +155,7 @@ dsh plugin --profile <profile> add /absolute/path/to/dsh-carsi-papers
 or **Plugins → Add plugin** with this directory. The plugin starts Chrome itself; it needs no npm
 dependencies and no build step.
 
-Requires DeepSeek Harness `0.4.0-rc.1` or newer (`engines.dsh` is `^0.4.0-rc.1`); the plugin uses
+Requires DeepSeek Harness `0.4.1-alpha.2` or newer (`engines.dsh` is `^0.4.1-alpha.2`); the plugin uses
 only the host's `ctx.tools.register` and `ctx.effect`, which the current tool-registry API keeps.
 
 ## Limitations

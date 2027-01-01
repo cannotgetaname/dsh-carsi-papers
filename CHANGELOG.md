@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.5
+
+- Adapts the manifest to DSH `0.4.1-alpha.2`: `engines.dsh` is now `^0.4.1-alpha.2`. The 0.4.1
+  upgrade guides change Cordis fiber/component internals, preset tools, workspace APIs, and session
+  modes, none of which this plugin uses; its `ctx.tools.register`, `ctx.effect`, `output.render`,
+  `execute(args, exec)`, and `exec.agent` surfaces are unchanged. 0.8.4 was blocked only by its stale
+  `^0.4.0-rc.1` declaration.
+- Docs and detail pages state the new requirement. 252 offline checks pass.
+
 ## 0.8.4
 
 - Adapts the manifest to DSH `0.4.0-rc.1`: `engines.dsh` is now `^0.4.0-rc.1`. The running 0.4.0 host
